@@ -1,0 +1,206 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Patient {
+    int id;
+    String name;
+    int age;
+    String disease;
+
+    Patient(int id, String name, int age, String disease) {
+        this.id = id;
+        this.name = name;
+        this.age = age;
+        this.disease = disease;
+    }
+
+    void display() {
+        System.out.println("----------------------------");
+        System.out.println("Patient ID : " + id);
+        System.out.println("Name       : " + name);
+        System.out.println("Age        : " + age);
+        System.out.println("Disease    : " + disease);
+    }
+}
+
+class Doctor {
+    int id;
+    String name;
+    String specialization;
+
+    Doctor(int id, String name, String specialization) {
+        this.id = id;
+        this.name = name;
+        this.specialization = specialization;
+    }
+
+    void display() {
+        System.out.println("----------------------------");
+        System.out.println("Doctor ID        : " + id);
+        System.out.println("Doctor Name      : " + name);
+        System.out.println("Specialization   : " + specialization);
+    }
+}
+
+class Appointment {
+    String patientName;
+    String doctorName;
+
+    Appointment(String patientName, String doctorName) {
+        this.patientName = patientName;
+        this.doctorName = doctorName;
+    }
+
+    void display() {
+        System.out.println("----------------------------");
+        System.out.println("Patient : " + patientName);
+        System.out.println("Doctor  : " + doctorName);
+    }
+}
+
+public class HospitalManagementSystem {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        ArrayList<Patient> patients = new ArrayList<>();
+        ArrayList<Doctor> doctors = new ArrayList<>();
+        ArrayList<Appointment> appointments = new ArrayList<>();
+
+        while (true) {
+
+            System.out.println("\n===== Hospital Management System =====");
+            System.out.println("1. Add Patient");
+            System.out.println("2. View Patients");
+            System.out.println("3. Search Patient");
+            System.out.println("4. Add Doctor");
+            System.out.println("5. View Doctors");
+            System.out.println("6. Book Appointment");
+            System.out.println("7. View Appointments");
+            System.out.println("8. Exit");
+
+            System.out.print("Enter Choice: ");
+            int choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter Patient ID: ");
+                    int pid = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.print("Enter Patient Name: ");
+                    String pname = sc.nextLine();
+
+                    System.out.print("Enter Age: ");
+                    int age = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.print("Enter Disease: ");
+                    String disease = sc.nextLine();
+
+                    patients.add(new Patient(pid, pname, age, disease));
+
+                    System.out.println("Patient Added Successfully!");
+                    break;
+
+
+                case 2:
+                    if (patients.isEmpty()) {
+                        System.out.println("No Patients Found");
+                    } else {
+                        for (Patient p : patients) {
+                            p.display();
+                        }
+                    }
+                    break;
+
+
+                case 3:
+                    System.out.print("Enter Patient ID: ");
+                    int searchId = sc.nextInt();
+
+                    boolean found = false;
+
+                    for (Patient p : patients) {
+                        if (p.id == searchId) {
+                            p.display();
+                            found = true;
+                            break;
+                        }
+                    }
+
+                    if (!found)
+                        System.out.println("Patient Not Found");
+
+                    break;
+
+
+                case 4:
+                    System.out.print("Enter Doctor ID: ");
+                    int did = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.print("Enter Doctor Name: ");
+                    String dname = sc.nextLine();
+
+                    System.out.print("Enter Specialization: ");
+                    String spec = sc.nextLine();
+
+                    doctors.add(new Doctor(did, dname, spec));
+
+                    System.out.println("Doctor Added Successfully!");
+                    break;
+
+
+                case 5:
+                    if (doctors.isEmpty()) {
+                        System.out.println("No Doctors Found");
+                    } else {
+                        for (Doctor d : doctors) {
+                            d.display();
+                        }
+                    }
+                    break;
+
+
+                case 6:
+                    System.out.print("Enter Patient Name: ");
+                    String patientName = sc.nextLine();
+
+                    System.out.print("Enter Doctor Name: ");
+                    String doctorName = sc.nextLine();
+
+                    appointments.add(
+                        new Appointment(patientName, doctorName)
+                    );
+
+                    System.out.println("Appointment Booked Successfully!");
+                    break;
+
+
+                case 7:
+                    if (appointments.isEmpty()) {
+                        System.out.println("No Appointments Found");
+                    } else {
+                        for (Appointment a : appointments) {
+                            a.display();
+                        }
+                    }
+                    break;
+
+
+                case 8:
+                    System.out.println("Thank You!");
+                    sc.close();
+                    System.exit(0);
+
+
+                default:
+                    System.out.println("Invalid Choice!");
+            }
+        }
+    }
+}
